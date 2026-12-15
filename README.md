@@ -1,41 +1,30 @@
+Infrastructure Project Monitoring & Delay Risk Pipeline
 
-📊 Infrastructure Project Monitoring & Early Delay Prediction Pipeline
+An automated Python pipeline to clean raw project tracking exports, calculate contract delays, and flag early schedule risks before contract deadlines expire.
 
+Problem
 
-📌 Latar Belakang Masalah
+Tracking dozens of multi-region infrastructure projects manually through spreadsheet exports is time-consuming and prone to errors—especially when filtering out test entries, completed projects, and calculating schedule deviations one by one.
 
-Dalam pengelolaan puluhan proyek infrastruktur lintas wilayah, pemantauan progres mingguan dan deteksi keterlambatan sering kali dilakukan secara manual melalui pengecekan lembar kerja satu per satu. Proses manual ini memakan waktu lama, rentan terhadap duplikasi maupun data uji coba (dummy data), serta menyulitkan deteksi dini terhadap proyek yang berpotensi melewati batas waktu kontrak.
+What This Script Does
 
-🎯 Tujuan Proyek
+1. Data Cleaning: Removes [Dummy]/test rows, filters out completed projects (100% realization), and standardizes date and percentage formats.
+2. Delay & Deviation Tracking: Computes overdue contract days and progress variance (Actual - Planned) to prioritize follow-up evaluations.
+3. Early Delay Risk Estimation: Calculates each project's daily progress rate (Actual % / Days Elapsed) to estimate remaining completion days and flag projects likely to miss their deadline.
 
-1. Otomasi Data Cleaning: Membersihkan data ekspor mentah secara otomatis dari entri uji coba, proyek yang telah selesai (100%), serta menyeragamkan format tanggal dan metrik persentase.
-2. Klasifikasi Status Keterlambatan: Menghitung selisih hari keterlambatan kontrak (overdue) dan deviasi progres (Realisasi - Rencana) untuk memprioritaskan tindak lanjut evaluasi.
-3. Analitik Prediktif (Early Warning System): Menghitung laju progres harian (velocity rate) setiap proyek guna memprediksi potensi keterlambatan penyelesaian sebelum tanggal akhir kontrak tiba.
+Tech Stack
 
-🛠️ Teknologi & Alat yang Digunakan
+• Language: Python 3 (Pandas, NumPy)
+• Visualization: Tableau Public
+• Environment: Google Colab
 
-• Bahasa Pemrograman: Python 3
-• Library Data Processing: Pandas, NumPy, Datetime
-• Visualisasi Data (BI): Tableau Public
-• Environment: Google Colaboratory
+Repository Files
 
-📂 Struktur Repositori
+• Project_Monitoring_Delay_Prediction.ipynb — Main notebook containing the cleaning, feature engineering, and risk classification logic.
+• dummy_projects_export.xlsx — Anonymized raw export dataset used as pipeline input.
+• Hasil_Analisis_Portofolio.xlsx — Cleaned output dataset ready for Tableau visualization.
 
-• Project_Monitoring_Delay_Prediction.ipynb — Notebook utama berisi skrip data cleaning, feature engineering, dan algoritma prediksi risiko keterlambatan.
-• dummy_projects_export.xlsx — Dataset mentah samaran yang digunakan sebagai input simulasi pipeline.
-• Hasil_Analisis_Portofolio.xlsx — Dataset bersih hasil olahan yang siap dihubungkan ke Tableau untuk visualisasi KPI dan peta sebaran proyek.
+Data Privacy Note
 
-⚙️ Alur Kerja Pipeline (ETL & Analytics)
-
-1. Extract & Cleaning: Memuat data ekspor proyek (dummy_projects_export.xlsx), menghapus entri non-produksi ([Dummy]/Test), dan menyaring proyek aktif (Realisasi < 100%).
-2. Feature Engineering:
-	• Hari_Terlambat_Kontrak: Selisih antara tanggal evaluasi dengan tanggal selesai kontrak.
-	• Deviasi_Hitung: Selisih antara persentase realisasi fisik dan target rencana.
-	• Laju_Progres_Harian (%): Rasio capaian realisasi terhadap jumlah hari berjalan.
-	• Prediksi_Molor_Hari: Perbandingan antara estimasi sisa hari pengerjaan (Sisa Progres / Laju Harian) dengan sisa waktu kontrak resmi.
-3. Output & Visualisasi: Menghasilkan dataset terstruktur (Hasil_Analisis_Portofolio.xlsx) yang diurutkan berdasarkan tingkat urgensi dan siap divisualisasikan di Tableau Public.
-
-🔒 Catatan Privasi Data
-
-Seluruh dataset yang disertakan dalam repositori ini telah melalui proses anonimisasi dan transformasi numerik sehingga tidak merepresentasikan data rahasia perusahaan mana pun.
-Author: Zhiandra Alhafizh Muhshi — Data Science Student | Data Analyst & Data Engineer Enthusiast
+All datasets in this repository have been anonymized and numerically transformed. No confidential company data is included.
+Zhiandra Alhafizh Muhshi — Data Science Undergraduate
